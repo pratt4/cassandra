@@ -154,8 +154,8 @@ public class ShortReadPartitionsProtection extends Transformation<UnfilteredRowI
                       : command.limits().perPartitionCount();
 
         ColumnFamilyStore.metricsFor(command.metadata().id).shortReadProtectionRequests.mark();
-        Tracing.trace("Requesting {} extra rows from {} for short read protection", toQuery, source);
-        logger.info("Requesting {} extra rows from {} for short read protection", toQuery, source);
+        Tracing.trace("Requesting {} extra results from {} for short read protection", toQuery, source);
+        logger.info("Requesting {} extra results from {} for short read protection", toQuery, source);
 
         // If we've arrived here, all responses have been consumed, and we're about to request more.
         preFetchCallback.run();
@@ -167,7 +167,7 @@ public class ShortReadPartitionsProtection extends Transformation<UnfilteredRowI
     {
         PartitionRangeReadCommand cmd = (PartitionRangeReadCommand) command;
 
-        DataLimits newLimits = cmd.limits().forShortReadRetry(toQuery);
+        DataLimits newLimits = cmd.limits().forShortReadPartitionRetry(toQuery);
 
         AbstractBounds<PartitionPosition> bounds = cmd.dataRange().keyRange();
         AbstractBounds<PartitionPosition> newBounds = bounds.inclusiveRight()

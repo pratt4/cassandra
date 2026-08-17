@@ -164,6 +164,11 @@ public abstract class DataLimits
 
     public abstract DataLimits forShortReadRetry(int toFetch);
 
+    public DataLimits forShortReadPartitionRetry(int toFetch)
+    {
+        return forShortReadRetry(toFetch);
+    }
+
     /**
      * Creates a <code>DataLimits</code> instance to be used for paginating internally GROUP BY queries.
      *
@@ -720,11 +725,16 @@ public abstract class DataLimits
 
         public DataLimits forShortReadRetry(int toFetch)
         {
+            return new CQLLimits(toFetch);
+        }
+
+        @Override
+        public DataLimits forShortReadPartitionRetry(int toFetch)
+        {
             return new CQLGroupByLimits(toFetch,
                                         groupPerPartitionLimit,
                                         rowLimit,
-                                        groupBySpec,
-                                        state);
+                                        groupBySpec);
         }
 
         @Override
